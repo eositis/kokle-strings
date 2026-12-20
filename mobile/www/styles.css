@@ -1,0 +1,49 @@
+:root {
+  color-scheme: light;
+  --bg: #f6f1ea;
+  --card: #fffdf9;
+  --ink: #2b211b;
+  --muted: #6d5d52;
+  --line: #e2d5c8;
+  --accent: #8a4b2f;
+  --danger: #9b2c2c;
+  --safe-top: env(safe-area-inset-top);
+  --safe-bottom: env(safe-area-inset-bottom);
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--ink); font: 16px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+body { padding: calc(12px + var(--safe-top)) 12px calc(20px + var(--safe-bottom)); }
+main { max-width: 980px; margin: 0 auto; }
+h1 { font-size: 1.45rem; margin: 0 0 8px; }
+p, .muted { color: var(--muted); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin: 12px 0; }
+.stack, .row { display: flex; gap: 8px; }
+.stack { flex-direction: column; }
+.row { flex-wrap: wrap; align-items: center; }
+.grow { flex: 1 1 140px; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: 0.85rem; color: var(--muted); }
+input, select, button, textarea { font: inherit; }
+input, select, textarea { width: 100%; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: white; color: var(--ink); }
+button { border: 0; border-radius: 10px; padding: 10px 14px; background: var(--accent); color: white; }
+button.secondary { background: #efe4d8; color: var(--ink); }
+button.danger { background: var(--danger); }
+.error { color: var(--danger); }
+.library-item { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+.string-card { display: grid; gap: 8px; }
+.string-top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.metrics div { background: #f7f0e8; border-radius: 10px; padding: 8px; }
+.metrics span { display: block; color: var(--muted); font-size: 0.78rem; }
+.shop-row { display: grid; gap: 8px; }
+.shop-status { color: var(--accent); }
+textarea.shop { width: 100%; min-height: 220px; white-space: pre; background: #2b211b; color: #f6f1ea; padding: 12px; border: 0; border-radius: 12px; overflow: auto; font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; }
+@media (min-width: 800px) {
+  .metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media print {
+  body { background: white; padding: 0; }
+  .no-print, button, .shop-status { display: none !important; }
+  .card { break-inside: avoid; }
+  textarea.shop { background: white; color: black; border: 1px solid #ccc; }
+}

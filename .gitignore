@@ -1,0 +1,14 @@
+.DS_Store
+KokleStrings/.build/
+KokleStrings/KokleStrings.app/
+KokleStrings/dist/
+dist/
+android/.gradle/
+android/app/build/
+android/build/
+android/app/src/main/assets/
+android/local.properties
+ios/KokleStrings/www/
+ios/build/
+*.apk
+*.pkg
